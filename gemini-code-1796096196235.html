@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RuangBijak Edu — Digital Science Fair Kelas XI</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #f59e0b;
+      --accent-soft: #fef3c7;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --success: #15803d;
+      --danger: #b91c1c;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+
+    /* Navbar ala platform belajar */
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 1rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+    }
+    .nav-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; }
+    .brand-badge {
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 800;
+      padding: 0.35rem 0.65rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+    .brand h1 { font-size: 1.15rem; font-weight: 700; }
+    .brand p { font-size: 0.78rem; color: #ccfbf1; }
+
+    .nav-tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+    .tab-btn:hover { background: rgba(255, 255, 255, 0.25); }
+    .tab-btn.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+
+    /* Hero banner */
+    .hero {
+      max-width: 1200px;
+      margin: 1.5rem auto 0;
+      padding: 0 1.5rem;
+    }
+    .hero-box {
+      background: var(--card);
+      border-left: 6px solid var(--primary);
+      border-radius: 14px;
+      padding: 1.25rem 1.5rem;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .hero-box h2 { font-size: 1.2rem; color: var(--primary-dark); }
+    .hero-box p { font-size: 0.9rem; color: var(--muted); max-width: 780px; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; }
+    .pill {
+      background: #e6fffa;
+      color: var(--primary-dark);
+      border: 1px solid #99f6e4;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    /* Main container */
+    main { max-width: 1200px; margin: 1.25rem auto 3rem; padding: 0 1.5rem; }
+    .panel { display: none; }
+    .panel.active { display: block; animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.25rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      margin-bottom: 1.25rem;
+    }
+    .card h3 { font-size: 1.05rem; color: var(--primary-dark); margin-bottom: 0.5rem; }
+    .card h4 { font-size: 0.95rem; color: var(--text); margin-top: 0.75rem; margin-bottom: 0.25rem; }
+    .sub { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.85rem; }
+
+    /* Form & Interactive controls */
+    label { display: block; font-size: 0.84rem; font-weight: 600; margin-top: 0.6rem; margin-bottom: 0.25rem; color: var(--text); }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      background: #fff;
+    }
+    textarea { min-height: 85px; resize: vertical; }
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      margin-top: 0.75rem;
+      transition: 0.2s;
+    }
+    .btn:hover { background: var(--primary-dark); }
+    .btn-amber { background: var(--accent); color: #0f172a; }
+    .btn-amber:hover { background: #d97706; }
+
+    .result-box {
+      margin-top: 0.9rem;
+      padding: 0.9rem;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+
+    /* Mapel filter buttons */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+    .chip {
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* Quiz styling */
+    .quiz-q { padding: 0.85rem; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 0.85rem; background: #fcfcfd; }
+    .quiz-q p { font-weight: 600; font-size: 0.92rem; margin-bottom: 0.5rem; }
+    .opt { display: flex; align-items: center; gap: 0.5rem; font-size: 0.88rem; margin: 0.25rem 0; cursor: pointer; }
+    .opt input { width: auto; margin: 0; }
+
+    /* Narrative & Procedure blocks */
+    .story-stage {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      margin-bottom: 0.75rem;
+      font-size: 0.9rem;
+    }
+    .story-stage strong { color: #92400e; display: block; margin-bottom: 0.2rem; }
+    ol.proc-list { padding-left: 1.25rem; font-size: 0.9rem; }
+    ol.proc-list li { margin-bottom: 0.45rem; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 0.6rem; }
+    th, td { border: 1px solid var(--border); padding: 0.55rem 0.65rem; text-align: left; }
+    th { background: #f1f5f9; color: var(--primary-dark); }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <div class="brand">
+      <span class="brand-badge">DSF XI</span>
+      <div>
+        <h1>RuangBijak Edu — Digital Science Fair</h1>
+        <p>Smart Technology, Wise Humanity • One Innovation, Three Perspectives</p>
+      </div>
+    </div>
+    <nav class="nav-tabs" id="navTabs">
+      <button class="tab-btn active" data-tab="materi">Modul & Materi</button>
+      <button class="tab-btn" data-tab="ekonomi">Lab Ekonomi</button>
+      <button class="tab-btn" data-tab="sosiologi">Simulasi Konflik</button>
+      <button class="tab-btn" data-tab="geografi">Peta & Hayati</button>
+      <button class="tab-btn" data-tab="bahasa">Narasi & Prosedur</button>
+      <button class="tab-btn" data-tab="kuis">Kuis Evaluasi</button>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-box">
+    <div>
+      <h2>Portal Belajar & Simulasi Interaktif Kelas XI</h2>
+      <p>Menyajikan ringkasan konsep, kalkulator/simulasi, narasi latar belakang, teks prosedur, dan kuis latihan berdasarkan rubrik ASAS Projek SMA Santa Maria Surabaya serta peminatan Matipil tim.</p>
+      <div class="pill-row">
+        <span class="pill">Bahasa Inggris TL</span>
+        <span class="pill">Ekonomi (Indeks Harga)</span>
+        <span class="pill">Geografi (Keanekaragaman Hayati)</span>
+        <span class="pill">Sosiologi (Konflik Sosial)</span>
+        <span class="pill">Informatika & Mat TL</span>
+        <span class="pill">Bindo TL / Biologi / Kimia</span>
+      </div>
+    </div>
+    <div>
+      <label for="siswaSelect" style="margin-top:0;">Lihat Ringkasan Anggota:</label>
+      <select id="siswaSelect" onchange="updateMemberInfo()">
+        <option value="Selina">Selina (Bing TL, Info, Eko, Sosio)</option>
+        <option value="Nicho">Nicho (Bing TL, Eko, Geo, Sosio)</option>
+        <option value="Gusti">Gusti (Bing TL, Eko, Geo, Sosio)</option>
+        <option value="Caca">Caca (Bing TL, Eko, Geo, Sosio)</option>
+        <option value="Gama">Gama (Bing TL, Eko, Geo, Sosio)</option>
+        <option value="Kevin">Kevin (Bing TL, Info, Eko, Sosio)</option>
+        <option value="Cheryl">Cheryl (Bing TL, Kimia, Geo, Sosio)</option>
+        <option value="Kenneth">Kenneth (Bing TL, Mat TL, Eko, Sosio)</option>
+        <option value="Zio">Zio (Bio, Kimia, Eko, Geo)</option>
+        <option value="Ian">Ian (Bio, Eko, Geo, Sosio)</option>
+        <option value="Kirana">Kirana (Bio, Eko, Geo, Sosio)</option>
+        <option value="Tian">Tian (Kimia, Eko, Sosio)</option>
+      </select>
+      <div id="memberInfo" style="font-size:0.78rem; color:var(--primary-dark); font-weight:600; margin-top:0.35rem;"></div>
+    </div>
+  </div>
+</section>
+
+<main>
+  <!-- TAB 1: MODUL & MATERI -->
+  <section id="materi" class="panel active">
+    <div class="card">
+      <h3>Rangkuman Materi Projek Kelas XI</h3>
+      <p class="sub">Pilih mata pelajaran untuk meninjau fokus materi dan keterkaitannya dengan penggunaan teknologi secara bijak.</p>
+      <div class="filter-bar" id="mapelChips">
+        <button class="chip active" data-filter="all">Semua</button>
+        <button class="chip" data-filter="Ekonomi">Ekonomi</button>
+        <button class="chip" data-filter="Sosiologi">Sosiologi</button>
+        <button class="chip" data-filter="Geografi">Geografi</button>
+        <button class="chip" data-filter="Bahasa Inggris TL">Bahasa Inggris TL</button>
+        <button class="chip" data-filter="Bahasa Indonesia TL">Bahasa Indonesia TL</button>
+        <button class="chip" data-filter="Informatika">Informatika</button>
+        <button class="chip" data-filter="Matematika TL">Matematika TL</button>
+        <button class="chip" data-filter="Biologi & Kimia">Biologi & Kimia</button>
+      </div>
+      <div class="grid-3" id="materiGrid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: LAB EKONOMI -->
+  <section id="ekonomi" class="panel">
+    <div class="grid-2">
+      <div class="card">
+        <h3>Kalkulator Indeks Harga & Daya Beli</h3>
+        <p class="sub">Materi Ekonomi Kelas XI: Menghitung perubahan indeks harga kebutuhan pokok/layanan digital dan menginterpretasikan dampaknya terhadap daya beli.</p>
+
+        <label for="komoditas">Jenis Barang / Kebutuhan / Layanan Digital</label>
+        <input id="komoditas" type="text" value="Paket Data & Kebutuhan Pokok Harian" />
+
+        <label for="hargaDasar">Harga Periode Dasar / Tahun Lalu (Rp)</label>
+        <input id="hargaDasar" type="number" value="50000" min="1" />
+
+        <label for="hargaSekarang">Harga Periode Sekarang (Rp)</label>
+        <input id="hargaSekarang" type="number" value="57500" min="1" />
+
+        <label for="anggaran">Anggaran / Uang Saku Bulanan (Rp)</label>
+        <input id="anggaran" type="number" value="300000" min="1" />
+
+        <button class="btn" onclick="hitungIndeks()">Hitung Indeks Harga</button>
+        <div class="result-box" id="hasilIndeks">Masukkan nilai lalu klik <strong>Hitung Indeks Harga</strong>.</div>
+      </div>
+
+      <div class="card">
+        <h3>Panduan Analisis Ekonomi (KKTP 1–3)</h3>
+        <p class="sub">Langkah sistematis menyusun bagian Ekonomi pada artikel ilmiah dan presentasi gelar karya.</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Aspek</th>
+              <th>Fokus Kajian</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Data & Sumber</strong></td>
+              <td>Kumpulkan perubahan harga barang kebutuhan pokok/komoditas dari sumber tepercaya dan catat tanggal/satuannya.</td>
+            </tr>
+            <tr>
+              <td><strong>Indeks Harga</strong></td>
+              <td>Hitung indeks relatif sederhana: <code>(Pn / Po) × 100</code>, lalu bandingkan dengan periode sebelumnya.</td>
+            </tr>
+            <tr>
+              <td><strong>Daya Beli & Rekomendasi</strong></td>
+              <td>Jelaskan perubahan daya beli saat harga naik/turun dan beri saran perilaku konsumsi yang bijak & berkelanjutan.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: SIMULASI KONFLIK -->
+  <section id="sosiologi" class="panel">
+    <div class="grid-2">
+      <div class="card">
+        <h3>Simulator Analisis & Penyelesaian Konflik Sosial</h3>
+        <p class="sub">Materi Sosiologi Kelas XI: Faktor penyebab, klasifikasi, dampak (individu/kelompok/masyarakat; manifes/laten), serta pendekatan penyelesaian konflik.</p>
+
+        <label for="kasusKonflik">Pilih Kasus / Situasi</label>
+        <select id="kasusKonflik" onchange="updateKonflik()">
+          <option value="distraksi">Distraksi HP & Gim saat Diskusi Kelompok</option>
+          <option value="harga">Kenaikan Harga & Tekanan Biaya Kebutuhan</option>
+          <option value="lahan">Perebutan Ruang & Pemanfaatan Sumber Daya Alam</option>
+        </select>
+
+        <label for="pendekatanKonflik">Pendekatan Penyelesaian Utama</label>
+        <select id="pendekatanKonflik" onchange="updateKonflik()">
+          <option value="pencegahan & manajemen">Pencegahan + Manajemen Konflik</option>
+          <option value="resolusi & transformasi">Resolusi + Transformasi Konflik</option>
+          <option value="pembangunan perdamaian">Pencegahan + Membangun Perdamaian (*Peacebuilding*)</option>
+        </select>
+
+        <div class="result-box" id="hasilKonflik"></div>
+      </div>
+
+      <div class="card">
+        <h3>Alat Bantu Analisis Konflik (KKTP Sosiologi)</h3>
+        <p class="sub">Gunakan kerangka ini untuk memastikan analisis konflik memenuhi kedalaman sosiologis:</p>
+        <ol class="proc-list">
+          <li><strong>Peta Konflik:</strong> Identifikasi pihak-pihak yang terlibat, kepentingan masing-masing, serta hubungan/ketegangan antarpihak.</li>
+          <li><strong>Pohon Konflik:</strong> Pisahkan akar masalah (penyebab), masalah inti, dan dampak (manifes/laten pada individu, kelompok, dan masyarakat).</li>
+          <li><strong>Segitiga SPK (Sikap, Perilaku, Konteks):</strong> Hubungkan sikap/prasangka, perilaku/tindakan, dan konteks/situasi agar solusi tepat sasaran.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: PETA & HAYATI -->
+  <section id="geografi" class="panel">
+    <div class="card">
+      <h3>Eksplorasi Keanekaragaman Hayati Indonesia & Dunia</h3>
+      <p class="sub">Materi Geografi Kelas XI: Karakteristik sebaran flora dan fauna, faktor yang memengaruhi persebaran, serta upaya pelestarian.</p>
+
+      <label for="wilayahSelect">Pilih Wilayah / Zona Ekologis</label>
+      <select id="wilayahSelect" onchange="updateWilayah()">
+        <option value="wallacea">Zona Wallacea (Sulawesi, Nusa Tenggara, Maluku — Endemik & Transisi)</option>
+        <option value="papua">Papua & Sekitarnya (Asiatis/Australis — Hutan Hujan & Cenderawasih)</option>
+        <option value="amazon">Lembah Amazon & Tropis Global (Keanekaragaman Hayati Tinggi & Deforestasi)</option>
+      </select>
+
+      <div class="result-box" id="hasilWilayah"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: NARASI & PROSEDUR -->
+  <section id="bahasa" class="panel">
+    <div class="grid-2">
+      <div class="card">
+        <h3>Bahasa Inggris TL — Non-Fiction Narrative Text</h3>
+        <p class="sub">Struktur <em>Orientation – Complication – Resolution</em> beserta pesan nilai (<em>moral/value</em>) tentang penggunaan teknologi secara bijak.</p>
+
+        <div class="story-stage">
+          <strong>Orientation</strong>
+          In high school digital learning, smartphones and laptops help students access information quickly, yet shared study spaces still face focus challenges.
+        </div>
+        <div class="story-stage">
+          <strong>Complication</strong>
+          Unchecked notifications, games, and differing opinions during group work can create distraction, misunderstanding, and tension among classmates.
+        </div>
+        <div class="story-stage">
+          <strong>Resolution & Moral Value</strong>
+          By combining structured focus habits, transparent data, and respectful communication, students turn digital tools into a supportive learning space—reminding us that technology is wisest when guided by empathy and self-control.
+        </div>
+
+        <label for="customMoral">Tambahkan / Uji Pesan Nilai (Moral Message) Versi Kamu</label>
+        <input id="customMoral" type="text" placeholder="Contoh: Wise tech use starts with self-discipline and respect for others." />
+        <button class="btn btn-amber" onclick="simpanMoral()">Tampilkan Pesan Nilai</button>
+        <div class="result-box" id="moralOutput">Pesan nilai aktif akan tampil di sini.</div>
+      </div>
+
+      <div class="card">
+        <h3>Bahasa Indonesia TL — Teks Prosedur Produk</h3>
+        <p class="sub">Langkah penggunaan produk digital secara runtut dengan kaidah bahasa Indonesia yang baku dan jelas.</p>
+        <ol class="proc-list">
+          <li><strong>Buka</strong> halaman utama <em>RuangBijak Edu</em> pada peramban perangkat Anda.</li>
+          <li><strong>Pilih</strong> menu navigasi sesuai kebutuhan belajar atau simulasi (<em>Modul & Materi</em>, <em>Lab Ekonomi</em>, <em>Simulasi Konflik</em>, <em>Peta & Hayati</em>, atau <em>K
